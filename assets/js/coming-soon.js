@@ -2,7 +2,11 @@
 (function () {
   'use strict';
 
-  var LABELS = ['独栋别墅', '城市公寓', '商业物业', '庄园宅邸', '海景住宅'];
+  var BLOCKS = {
+    '精选房源': ['独栋别墅', '城市公寓', '商业物业', '庄园宅邸', '海景住宅'],
+    '快速链接': ['品牌战略', '房贷试算', '税费试算'],
+    '支持': ['房源委托', '我要卖房', '投诉建议', '加入绘锦']
+  };
 
   function ensureToast() {
     var el = document.getElementById('comingSoonToast');
@@ -42,8 +46,10 @@
     var a = e.target.closest && e.target.closest('nav.footer-col a');
     if (!a) return;
     var nav = a.closest('nav.footer-col');
-    if (!nav || (nav.getAttribute('aria-label') || '') !== '精选房源') return;
-    if (LABELS.indexOf(a.textContent.trim()) < 0) return;
+    if (!nav) return;
+    var labels = BLOCKS[nav.getAttribute('aria-label') || ''];
+    if (!labels) return;
+    if (labels.indexOf(a.textContent.trim()) < 0) return;
     e.preventDefault();
     e.stopPropagation();
     show();
