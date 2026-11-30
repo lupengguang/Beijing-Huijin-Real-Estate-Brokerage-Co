@@ -202,11 +202,15 @@
   function boot() {
     initFromUrl();
     refresh();
-    // React 水合失败会重建 DOM，稍后重新应用（不使用 MutationObserver，避免自触发循环）
+    // React 水合会重建 DOM，稍后重新应用（不使用 MutationObserver，避免自触发循环）
     [300, 1000, 2500, 4000].forEach(function (ms) { setTimeout(refresh, ms); });
-    window.addEventListener("load", function () { setTimeout(refresh, 200); });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  // 必须等页面 load 且 React 水合完成后再写入 DOM，否则会触发 hydration mismatch（React #418）
+  function schedule() {
+    setTimeout(boot, 400);
+  }
+
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
 })();
