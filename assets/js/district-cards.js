@@ -7,12 +7,12 @@
   const PREFIX = '/Beijing-Huijin-Real-Estate-Brokerage-Co';
 
   const DISTRICTS = [
-    { name: '石景山区', short: '西部山水 · 改善', href: PREFIX + '/district-shijingshan.html', img: PREFIX + '/images/hero-3.webp' },
-    { name: '朝阳区', short: '商务核心 · 租赁', href: PREFIX + '/district-chaoyang.html', img: PREFIX + '/images/city-1.webp' },
-    { name: '丰台区', short: '南城改善 · 性价比', href: PREFIX + '/district-fengtai.html', img: PREFIX + '/images/hero-2.webp' },
-    { name: '海淀区', short: '教育产业 · 稀缺', href: PREFIX + '/district-haidian.html', img: PREFIX + '/images/hero-villa.webp' },
-    { name: '门头沟区', short: '生态低密 · 山居', href: PREFIX + '/district-mentougou.html', img: PREFIX + '/images/city-2.webp' },
-    { name: '大兴区', short: '临空产业 · 刚改', href: PREFIX + '/district-daxing.html', img: PREFIX + '/images/city-4.webp' }
+    { name: '石景山区', short: '西部山水 · 改善', href: PREFIX + '/district-shijingshan.html', img: PREFIX + '/images/shijingshan-hero.jpg' },
+    { name: '朝阳区', short: '商务核心 · 租赁', href: PREFIX + '/district-chaoyang.html', img: PREFIX + '/images/chaoyang-hero.jpg' },
+    { name: '丰台区', short: '南城改善 · 性价比', href: PREFIX + '/district-fengtai.html', img: PREFIX + '/images/fengtai-hero.jpg' },
+    { name: '海淀区', short: '教育产业 · 稀缺', href: PREFIX + '/district-haidian.html', img: PREFIX + '/images/haidian-hero.jpg' },
+    { name: '门头沟区', short: '生态低密 · 山居', href: PREFIX + '/district-mentougou.html', img: PREFIX + '/images/mentougou-hero.jpg' },
+    { name: '大兴区', short: '临空产业 · 刚改', href: PREFIX + '/district-daxing.html', img: PREFIX + '/images/daxing-hero.jpg' }
   ];
 
   const cardHtml = (d) => `
