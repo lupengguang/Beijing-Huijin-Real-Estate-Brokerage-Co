@@ -37,3 +37,7 @@ section.team#team{display:none!important}
 /* 页脚暂不展示电话与邮箱，仅保留地址（补齐真实联系方式后删除本段） */
 .footer-contact li:has(> a[href^="tel:"]),
 .footer-contact li:has(> a[href^="mailto:"]){display:none}
+
+/* 加载层 LOGO 统一使用品牌标（与旧版页面一致） */
+.loader-mark{width:52px;height:52px;border-radius:14px;background-color:#F6F2EA;background-image:url("/Beijing-Huijin-Real-Estate-Brokerage-Co/images/logo-mark.png");background-repeat:no-repeat;background-position:center;background-size:38px 38px;color:transparent}
+.loader-mark svg{opacity:0}
