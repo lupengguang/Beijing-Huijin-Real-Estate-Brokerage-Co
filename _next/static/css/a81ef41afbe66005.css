@@ -34,3 +34,6 @@ section.team#team{display:none!important}
 .hsix-updated{margin-top:10px;font-size:9.5px;color:var(--ink-faint)}
 @media (max-width:1024px){.hsix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.home-six__head{flex-direction:column;align-items:flex-start;gap:16px}.hsix-grid{grid-template-columns:1fr}}
+/* 页脚暂不展示电话与邮箱，仅保留地址（补齐真实联系方式后删除本段） */
+.footer-contact li:has(> a[href^="tel:"]),
+.footer-contact li:has(> a[href^="mailto:"]){display:none}

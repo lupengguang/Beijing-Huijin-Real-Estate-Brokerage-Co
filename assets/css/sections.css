@@ -1277,3 +1277,7 @@
   .help-search{flex-wrap:wrap;padding:10px}
   .help-search .btn{flex-basis:100%;justify-content:center}
 }
+
+/* 页脚暂不展示电话与邮箱，仅保留地址（补齐真实联系方式后删除本段） */
+.footer-contact li:has(> a[href^="tel:"]),
+.footer-contact li:has(> a[href^="mailto:"]){display:none}

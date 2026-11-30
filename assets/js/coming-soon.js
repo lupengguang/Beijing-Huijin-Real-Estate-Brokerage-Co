@@ -4,7 +4,7 @@
 
   var BLOCKS = {
     '精选房源': ['独栋别墅', '城市公寓', '商业物业', '庄园宅邸', '海景住宅'],
-    '快速链接': ['品牌战略', '房贷试算', '税费试算'],
+    '快速链接': ['品牌战略', '房贷试算', '税费试算', '开发者团队'],
     '支持': ['房源委托', '我要卖房', '投诉建议', '加入绘锦']
   };
 
@@ -42,6 +42,22 @@
     }, 1800);
   }
 
+  /* 在页脚「快速链接」列末尾补上「开发者团队」入口。
+     必须在 React 水合完成后写入，直接改静态快照会导致水合不一致（React #418）。 */
+  function addTeamLink() {
+    var nav = document.querySelector('nav.footer-col[aria-label="快速链接"]');
+    if (!nav) return;
+    var exists = false;
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      if (a.textContent.trim() === '开发者团队') exists = true;
+    });
+    if (exists) return;
+    var a = document.createElement('a');
+    a.href = '#developers';
+    a.textContent = '开发者团队';
+    nav.appendChild(a);
+  }
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('nav.footer-col a');
     if (!a) return;
@@ -54,4 +70,11 @@
     e.stopPropagation();
     show();
   }, true);
+
+  function start() {
+    setTimeout(addTeamLink, 600);
+  }
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 })();
