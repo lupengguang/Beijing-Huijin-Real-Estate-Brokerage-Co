@@ -202,8 +202,37 @@
   function boot() {
     initFromUrl();
     refresh();
+    stripDemo();
     // React 水合会重建 DOM，稍后重新应用（不使用 MutationObserver，避免自触发循环）
-    [300, 1000, 2500, 4000].forEach(function (ms) { setTimeout(refresh, ms); });
+    [300, 1000, 2500, 4000].forEach(function (ms) {
+      setTimeout(refresh, ms);
+      setTimeout(stripDemo, ms);
+    });
+  }
+
+  /* 移除演示卡片的 "演示数据" 标签和标题里的 "（演示）" */
+  function stripDemo() {
+    var cards = document.querySelectorAll('article.prop-card[data-demo="true"], article.prop-card[data-demo="false"]');
+    if (!cards.length) cards = document.querySelectorAll('article.prop-card');
+    Array.prototype.forEach.call(cards, function (card) {
+      /* 移除徽章 */
+      Array.prototype.forEach.call(card.querySelectorAll('.prop-demo'), function (b) { b.remove(); });
+      card.removeAttribute('data-demo');
+      /* 清理 h3 标题里的 "（演示）" / "(演示)" */
+      var h3 = card.querySelector('h3');
+      if (h3) {
+        var txt = h3.textContent || '';
+        var cleaned = txt.replace(/\s*[（(]演示[）)]\s*/g, '');
+        if (cleaned !== txt) {
+          /* 只改文本节点，不破坏内部 <a> 结构 */
+          var link = h3.querySelector('a');
+          if (link) {
+            var linkTxt = link.textContent || '';
+            link.textContent = linkTxt.replace(/\s*[（(]演示[）)]\s*/g, '');
+          }
+        }
+      }
+    });
   }
 
   // 必须等页面 load 且 React 水合完成后再写入 DOM，否则会触发 hydration mismatch（React #418）

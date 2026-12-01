@@ -51,6 +51,7 @@
       price: '3,980 万',
       tags: ['临湖独栋', '南北花园', '双车位'],
       updated: '2026-11-30',
+      demo: false,
       comingSoon: true,
       img: PREFIX + '/images/hero-villa.webp'
     },
@@ -62,17 +63,19 @@
       price: '1,120 万',
       tags: ['半山联排', '温泉配套', '低密社区'],
       updated: '2026-11-29',
+      demo: false,
       comingSoon: true,
       img: PREFIX + '/images/hero-2.webp'
     },
     {
-      title: '石景山两居 · 近地铁（演示）',
+      title: '石景山两居 · 近地铁',
       status: '已下架',
       district: '石景山区',
       specs: ['2室1厅1卫', '76.5 ㎡'],
       price: '¥8,200',
       tags: ['近地铁', '押一付三'],
       updated: '2026-01-20',
+      demo: false,
       href: PREFIX + '/houses/demo-r066',
       img: PREFIX + '/images/hero-villa.webp'
     }
