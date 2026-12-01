@@ -1,13 +1,17 @@
-/* 页脚「精选房源」五类入口：点击提示「敬请期待」，不跳转 */
+/* 页脚 + 首页房源卡片：未开放入口统一弹出「敬请期待」 */
 (function () {
   'use strict';
 
+  var PREFIX = '/Beijing-Huijin-Real-Estate-Brokerage-Co';
+
+  /* 需要拦截弹「敬请期待」的页脚链接（精确匹配文本） */
   var BLOCKS = {
     '精选房源': ['独栋别墅', '城市公寓', '商业物业', '庄园宅邸', '海景住宅'],
     '快速链接': ['品牌战略', '房贷试算', '税费试算', '开发者团队'],
-    '支持': ['房源委托', '我要卖房', '投诉建议', '加入绘锦']
+    '支持': ['工单支持', '在线顾问']
   };
 
+  /* 首页 coming-soon 房源卡片上的链接也弹出「敬请期待」 */
   function ensureToast() {
     var el = document.getElementById('comingSoonToast');
     if (el) return el;
@@ -42,8 +46,7 @@
     }, 1800);
   }
 
-  /* 在页脚「快速链接」列末尾补上「开发者团队」入口。
-     必须在 React 水合完成后写入，直接改静态快照会导致水合不一致（React #418）。 */
+  /* 在页脚「快速链接」列末尾补上「开发者团队」入口（React 水合完成后写入） */
   function addTeamLink() {
     var nav = document.querySelector('nav.footer-col[aria-label="快速链接"]');
     if (!nav) return;
@@ -58,21 +61,78 @@
     nav.appendChild(a);
   }
 
+  /* 改造页脚「支持」列为图二那样的 5 项：
+     帮助中心 → help.html
+     常见问题 → help.html#faq
+     联系我们 → contact
+     工单支持 → 敬请期待
+     在线顾问 → 敬请期待 */
+  function rebuildSupportCol() {
+    var nav = document.querySelector('nav.footer-col[aria-label="支持"]');
+    if (!nav || nav.dataset.rebuilt === '1') return;
+
+    /* 清空现有链接（保留 <h4>） */
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      a.remove();
+    });
+
+    var realItems = [
+      { label: '帮助中心',   href: PREFIX + '/help.html' },
+      { label: '常见问题',   href: PREFIX + '/help.html#faq' },
+      { label: '联系我们',   href: PREFIX + '/contact' }
+    ];
+    var soonItems = [
+      { label: '工单支持',   comingSoon: true },
+      { label: '在线顾问',   comingSoon: true }
+    ];
+
+    realItems.concat(soonItems).forEach(function (it) {
+      var a = document.createElement('a');
+      a.textContent = it.label;
+      if (it.comingSoon) {
+        a.href = '#';
+        a.setAttribute('data-coming-soon', 'true');
+      } else {
+        a.href = it.href;
+      }
+      nav.appendChild(a);
+    });
+
+    nav.dataset.rebuilt = '1';
+  }
+
+  /* 总点击拦截：页脚链接 + 首页 coming-soon 房源卡片 + 页脚 coming-soon 入口 */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('nav.footer-col a');
+    var a = e.target.closest && e.target.closest('a');
     if (!a) return;
-    var nav = a.closest('nav.footer-col');
-    if (!nav) return;
-    var labels = BLOCKS[nav.getAttribute('aria-label') || ''];
-    if (!labels) return;
-    if (labels.indexOf(a.textContent.trim()) < 0) return;
-    e.preventDefault();
-    e.stopPropagation();
-    show();
+
+    /* 1. 首页 coming-soon 房源卡片的链接 */
+    if (a.getAttribute('data-coming-soon') === 'true' ||
+        (a.closest && a.closest('[data-coming-soon="true"]'))) {
+      e.preventDefault();
+      e.stopPropagation();
+      show();
+      return;
+    }
+
+    /* 2. 页脚 BLOCKS 里列出的链接 */
+    var nav = a.closest && a.closest('nav.footer-col');
+    if (nav) {
+      var labels = BLOCKS[nav.getAttribute('aria-label') || ''];
+      if (labels && labels.indexOf(a.textContent.trim()) >= 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        show();
+        return;
+      }
+    }
   }, true);
 
   function start() {
-    setTimeout(addTeamLink, 600);
+    setTimeout(function () {
+      addTeamLink();
+      rebuildSupportCol();
+    }, 600);
   }
 
   if (document.readyState === 'complete') start();

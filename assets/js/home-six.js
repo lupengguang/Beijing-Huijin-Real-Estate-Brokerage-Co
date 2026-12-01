@@ -44,25 +44,25 @@
       img: PREFIX + '/images/guchengchangan/shop-cover.jpg'
     },
     {
-      title: '城市公寓 · 精装两居（演示）',
-      status: '已出租',
-      district: '西城区',
-      specs: ['2室1厅1卫', '89.6 ㎡'],
-      price: '¥12,500',
-      tags: ['整租', '拎包入住', '近商圈'],
-      updated: '2026-03-08',
-      href: PREFIX + '/houses/demo-r031',
-      img: PREFIX + '/images/city-3.webp'
+      title: '罗马湖 · 观澜墅',
+      status: '在售',
+      district: '顺义区',
+      specs: ['5室4卫', '268 ㎡'],
+      price: '3,980 万',
+      tags: ['临湖独栋', '南北花园', '双车位'],
+      updated: '2026-11-30',
+      comingSoon: true,
+      img: PREFIX + '/images/hero-villa.webp'
     },
     {
-      title: '望京新盘 · 品质三居（演示）',
-      status: '在售',
-      district: '朝阳区',
-      specs: ['3室2厅2卫', '128 ㎡'],
-      price: '988 万',
-      tags: ['新房', '品牌开发商', '地铁规划'],
-      updated: '2026-03-11',
-      href: PREFIX + '/houses/demo-n014',
+      title: '潭柘寺 · 山语',
+      status: '待开盘',
+      district: '门头沟区 · 潭柘寺镇',
+      specs: ['3室2卫', '142 ㎡'],
+      price: '1,120 万',
+      tags: ['半山联排', '温泉配套', '低密社区'],
+      updated: '2026-11-29',
+      comingSoon: true,
       img: PREFIX + '/images/hero-2.webp'
     },
     {
@@ -81,31 +81,38 @@
   const STATUS_CLASS = {
     '在售': 'is-on',
     '在租': 'is-on',
+    '待开盘': 'is-on',
+    '即将推出': 'is-on',
     '已预订': 'is-booked',
     '已成交': 'is-sold',
     '已出租': 'is-rented',
     '已下架': 'is-off'
   };
 
-  const cardHtml = (h) => `
-      <article class="hsix-card">
-        <a class="hsix-media" href="${h.href}" aria-label="查看${h.title}详情">
+  const cardHtml = (h) => {
+    const isCS = !!h.comingSoon;
+    const safeHref = isCS ? '#' : h.href;
+    const csMark = isCS ? ' data-coming-soon="true"' : '';
+    return `
+      <article class="hsix-card"${csMark}>
+        <a class="hsix-media" href="${safeHref}" aria-label="查看${h.title}详情"${csMark}>
           <img src="${h.img}" alt="${h.title} 房源图片" loading="lazy" decoding="async">
           <span class="hsix-status ${STATUS_CLASS[h.status] || ''}">${h.status}</span>
           ${h.demo === false ? '' : '<span class="hsix-demo">演示数据</span>'}
         </a>
         <div class="hsix-body">
-          <h3 class="hsix-title"><a href="${h.href}">${h.title}</a></h3>
+          <h3 class="hsix-title"><a href="${safeHref}"${csMark}>${h.title}</a></h3>
           <span class="hsix-district">${h.district}</span>
           <ul class="hsix-meta">${h.specs.map((s) => `<li>${s}</li>`).join('')}</ul>
           <div class="hsix-foot">
             <div class="hsix-price"><span>${h.priceCaption || '总价'}</span><strong>${h.price}</strong></div>
-            <a class="hsix-more" href="${h.href}">查看详情 ↗</a>
+            ${isCS ? '<span class="hsix-soon">敬请期待</span>' : `<a class="hsix-more" href="${h.href}">查看详情 ↗</a>`}
           </div>
           <ul class="hsix-tags">${h.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
           <p class="hsix-updated">更新于 ${h.updated}</p>
         </div>
       </article>`;
+  };
 
   const sectionHtml = `
     <div class="container">
