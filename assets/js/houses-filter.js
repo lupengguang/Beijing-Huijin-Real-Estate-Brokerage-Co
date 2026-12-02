@@ -141,7 +141,42 @@
     });
   }
 
-  function refresh() { syncChips(); apply(); }
+  function refresh() { injectNewCard(); syncChips(); apply(); }
+
+  /* 新增在租房源「长安中心公寓」：React 水合完成后注入，避免 hydration 不一致 */
+  var NEW_CARD_ID = 'changanzhongxin';
+  function injectNewCard() {
+    var g = grid();
+    if (!g) return;
+    if (g.querySelector('[data-listing-id="' + NEW_CARD_ID + '"]')) return;
+    var href = '/Beijing-Huijin-Real-Estate-Brokerage-Co/houses/changanzhongxin.html';
+    var img = '/Beijing-Huijin-Real-Estate-Brokerage-Co/images/changanzhongxin/cover.jpg';
+    var el = document.createElement('article');
+    el.className = 'prop-card prop-card--listing';
+    el.setAttribute('data-listing-id', NEW_CARD_ID);
+    el.innerHTML =
+      '<figure class="prop-media">' +
+        '<a href="' + href + '" class="prop-media__link" aria-label="查看长安中心公寓详情">' +
+          '<img alt="长安中心公寓实景" src="' + img + '" loading="lazy" decoding="async">' +
+        '</a>' +
+        '<span class="ui-status ui-status--available prop-status" aria-label="房源状态：在租">在租</span>' +
+        '<span class="shine"></span>' +
+      '</figure>' +
+      '<div class="prop-info">' +
+        '<div class="prop-title"><h3><a href="' + href + '" class="prop-title__link">长安中心公寓</a></h3><span>石景山区</span></div>' +
+        '<ul class="prop-meta">' +
+          '<li><svg class="ico" aria-hidden="true"><use href="#i-area"></use></svg><span>78.29 ㎡</span></li>' +
+          '<li><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg><span>公寓 · 精装</span></li>' +
+        '</ul>' +
+        '<div class="prop-foot">' +
+          '<div class="prop-price"><span>月租</span><strong>6,000 元/月</strong></div>' +
+          '<a href="' + href + '" class="prop-more">查看详情 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>' +
+        '</div>' +
+        '<ul class="prop-tags"><li>开发商精装</li><li>带燃气可做饭</li><li>可注册公司</li><li>1号线换乘</li><li>看房有钥匙</li></ul>' +
+        '<p class="prop-updated">更新于 2026-12-02</p>' +
+      '</div>';
+    g.insertBefore(el, g.firstChild);
+  }
 
   function initFromUrl() {
     var q = new URLSearchParams(location.search);
