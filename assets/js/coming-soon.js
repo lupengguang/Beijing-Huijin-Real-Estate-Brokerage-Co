@@ -7,7 +7,7 @@
   /* 需要拦截弹「敬请期待」的页脚链接（精确匹配文本） */
   var BLOCKS = {
     '精选房源': ['独栋别墅', '城市公寓', '商业物业', '庄园宅邸', '海景住宅'],
-    '快速链接': ['品牌战略', '房贷试算', '税费试算', '开发者团队'],
+    '快速链接': ['品牌战略', '房贷试算', '税费试算'],
     '支持': ['工单支持', '在线顾问']
   };
 
@@ -56,7 +56,7 @@
     });
     if (exists) return;
     var a = document.createElement('a');
-    a.href = '#developers';
+    a.href = PREFIX + '/developers.html';
     a.textContent = '开发者团队';
     nav.appendChild(a);
   }

@@ -41,3 +41,6 @@ section.team#team{display:none!important}
 /* 加载层 LOGO 统一使用品牌标（与旧版页面一致） */
 .loader-mark{width:52px;height:52px;border-radius:14px;background-color:#F6F2EA;background-image:url("/Beijing-Huijin-Real-Estate-Brokerage-Co/images/logo-mark.png");background-repeat:no-repeat;background-position:center;background-size:38px 38px;color:transparent}
 .loader-mark svg{opacity:0}
+
+/* 首页隐藏「客户之声」板块 */
+section.testimonials#testimonials{display:none!important}
