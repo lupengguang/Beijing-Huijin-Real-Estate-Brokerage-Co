@@ -3,6 +3,8 @@
 .trae-html-share-packages/
 .trae/
 node_modules/
+instance/*.db
+__pycache__/
 .DS_Store
 Thumbs.db
 *.log

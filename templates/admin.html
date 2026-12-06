@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>绘锦 · 业务后台</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"微软雅黑",sans-serif;background:#f5f5f5;padding:30px;}
+        .container{max-width:1200px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.1);margin-bottom:30px;}
+        h2{text-align:center;margin-bottom:20px;color:#333;font-size:20px;}
+        .count{text-align:center;margin-bottom:20px;color:#888;font-size:14px;}
+        table{width:100%;border-collapse:collapse;}
+        th,td{border:1px solid #e5e5e5;padding:12px 15px;text-align:center;font-size:14px;}
+        th{background:#1a1a1a;color:#fff;font-weight:400;}
+        tr:nth-child(even){background:#fafafa;}
+        .del-btn{color:#e53e3e;text-decoration:none;}
+        .del-btn:hover{text-decoration:underline;}
+        .empty{color:#999;padding:40px;}
+        .type-tag{display:inline-block;padding:2px 10px;border-radius:10px;background:#9a2d2d;color:#fff;font-size:12px;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>预约看房记录</h2>
+    <p class="count">共 {{ list|length }} 条</p>
+    <table>
+        <tr>
+            <th>编号</th><th>姓名</th><th>手机号</th><th>意向房源</th><th>预约时间</th><th>备注</th><th>操作</th>
+        </tr>
+        {% for item in list %}
+        <tr>
+            <td>{{item.id}}</td>
+            <td>{{item.name}}</td>
+            <td>{{item.phone}}</td>
+            <td>{{item.house or '-'}}</td>
+            <td>{{item.time or '-'}}</td>
+            <td>{{item.remark or '-'}}</td>
+            <td><a href="/api/delete/{{item.id}}" class="del-btn" onclick="return confirm('确定删除这条记录吗？')">删除</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty">暂无预约记录</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="container">
+    <h2>在线业务申请</h2>
+    <p class="count">共 {{ leads|length }} 条</p>
+    <table>
+        <tr>
+            <th>编号</th><th>业务类型</th><th>姓名</th><th>手机号</th><th>意向区域</th><th>预算</th><th>需求说明</th><th>提交时间</th><th>操作</th>
+        </tr>
+        {% for item in leads %}
+        <tr>
+            <td>{{item.id}}</td>
+            <td><span class="type-tag">{{item.biz_type}}</span></td>
+            <td>{{item.name}}</td>
+            <td>{{item.phone}}</td>
+            <td>{{item.area or '-'}}</td>
+            <td>{{item.budget or '-'}}</td>
+            <td>{{item.content or '-'}}</td>
+            <td>{{item.created or '-'}}</td>
+            <td><a href="/api/lead/delete/{{item.id}}" class="del-btn" onclick="return confirm('确定删除这条记录吗？')">删除</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="empty">暂无业务申请</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
