@@ -120,4 +120,5 @@ with app.app_context():
     db.create_all()
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0')
+    # 后台单独占用 5001，避免与整站接口 api_server.py 的 5000 端口冲突
+    app.run(debug=True, host='0.0.0.0', port=5001)
